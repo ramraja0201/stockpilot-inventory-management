@@ -23,6 +23,16 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    // Only open persistent Socket.IO when a dedicated WebSocket server URL is configured or in local dev
+    const shouldConnectSocket = Boolean(import.meta.env.VITE_SOCKET_URL) || import.meta.env.DEV;
+    if (!shouldConnectSocket) {
+      setConnected(false);
+      const timer = setInterval(() => {
+        queryClient.invalidateQueries({ queryKey: ['notifications'] });
+      }, 25000);
+      return () => clearInterval(timer);
+    }
+
     const socket: Socket = io(SOCKET_URL, {
       withCredentials: true,
       transports: ['websocket', 'polling'],

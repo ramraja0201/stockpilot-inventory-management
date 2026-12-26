@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "installCommand": "npm --prefix backend install --include=dev && npm --prefix frontend install",
+  "buildCommand": "cd backend && npx prisma generate && npm run build && (if [ -n \"$DATABASE_URL\" ]; then npx prisma db push --skip-generate; fi) && cd ../frontend && npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "backend/{dist/**,prisma/**,node_modules/.prisma/**,node_modules/@prisma/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/health", "destination": "/api/index.js" },
+    { "source": "/((?!api/|health).*)", "destination": "/index.html" }
+  ]
+}

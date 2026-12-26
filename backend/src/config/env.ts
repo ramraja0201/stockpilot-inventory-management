@@ -38,7 +38,8 @@ export const env = {
   isProd: data.NODE_ENV === 'production',
   isTest: data.NODE_ENV === 'test',
   cookieSecure: data.COOKIE_SECURE || data.COOKIE_SAME_SITE === 'none' || data.NODE_ENV === 'production',
-  allowedOrigins: data.FRONTEND_URL.split(',')
-    .map((o) => o.trim().replace(/\/$/, ''))
-    .filter(Boolean),
+  allowedOrigins: [
+    ...data.FRONTEND_URL.split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean),
+    ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+  ],
 };
