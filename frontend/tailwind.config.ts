@@ -14,8 +14,9 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        display: ['Manrope', '"DM Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -51,11 +52,43 @@ const config: Config = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        navy: {
-          950: '#0A0F1E',
-          900: '#0F172A',
-          800: '#172033',
-          700: '#1E293B',
+        // Editorial Retail Operations Palette
+        ivory: {
+          50: '#FDFCFA',
+          100: '#F9F6F0',
+          200: '#F3EEE4',
+          300: '#E8E0D2',
+          400: '#D8CEBC',
+        },
+        forest: {
+          950: '#0E241C',
+          900: '#163A2E',
+          800: '#1E4C3C',
+          700: '#27614D',
+          100: '#E6EFEA',
+          50: '#F2F6F3',
+        },
+        sage: {
+          700: '#496356',
+          600: '#5D7B6B',
+          500: '#769283',
+          200: '#D4DFD8',
+          100: '#EBF0EC',
+          50: '#F4F7F5',
+        },
+        terracotta: {
+          700: '#A5451D',
+          600: '#C95B2B',
+          500: '#D96D3E',
+          100: '#FBECE5',
+          50: '#FDF5F1',
+        },
+        charcoal: {
+          900: '#1E211D',
+          800: '#2F332E',
+          600: '#565A54',
+          500: '#72766F',
+          400: '#94978F',
         },
       },
       borderRadius: {
@@ -64,8 +97,9 @@ const config: Config = {
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06)',
-        'card-hover': '0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04)',
+        editorial: '0 1px 2px 0 rgb(22 58 46 / 0.04)',
+        'editorial-md': '0 6px 20px -6px rgb(22 58 46 / 0.09), 0 2px 6px -2px rgb(30 33 29 / 0.04)',
+        receipt: '0 10px 30px -10px rgb(30 33 29 / 0.12), 0 2px 6px -2px rgb(30 33 29 / 0.05)',
       },
     },
   },

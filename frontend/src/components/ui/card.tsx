@@ -5,22 +5,30 @@ import { cn } from '@/lib/utils';
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('rounded-xl border border-border bg-card text-card-foreground shadow-card', className)}
+      className={cn(
+        'rounded-lg border border-ivory-300 bg-ivory-50 text-card-foreground shadow-editorial',
+        className
+      )}
       {...props}
     />
   );
 }
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex flex-col space-y-1 p-5 pb-3', className)} {...props} />;
+  return <div className={cn('flex flex-col space-y-1 p-5 pb-3.5', className)} {...props} />;
 }
 
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn('text-base font-semibold tracking-tight text-foreground', className)} {...props} />;
+  return (
+    <h3
+      className={cn('font-display text-[15px] font-bold tracking-[-0.01em] text-charcoal-900', className)}
+      {...props}
+    />
+  );
 }
 
 export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-sm text-muted-foreground', className)} {...props} />;
+  return <p className={cn('text-xs leading-relaxed text-charcoal-500', className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
@@ -28,16 +36,17 @@ export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDi
 }
 
 const badgeVariants = cva(
-  'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset',
+  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.02em] whitespace-nowrap border',
   {
     variants: {
       variant: {
-        default: 'bg-blue-50 text-blue-700 ring-blue-600/20',
-        success: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
-        warning: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-        danger: 'bg-red-50 text-red-700 ring-red-600/20',
-        neutral: 'bg-slate-100 text-slate-700 ring-slate-500/20',
-        purple: 'bg-violet-50 text-violet-700 ring-violet-600/20',
+        default: 'bg-forest-50 text-forest-900 border-sage-200',
+        success: 'bg-forest-100 text-forest-900 border-forest-900/15',
+        warning: 'bg-amber-50 text-amber-800 border-amber-200',
+        danger: 'bg-terracotta-50 text-terracotta-700 border-terracotta-600/25',
+        neutral: 'bg-ivory-200 text-charcoal-600 border-ivory-300',
+        purple: 'bg-sage-100 text-sage-700 border-sage-200',
+        sage: 'bg-sage-50 text-sage-700 border-sage-200',
       },
     },
     defaultVariants: {

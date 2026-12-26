@@ -4,26 +4,27 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 214 95% 93%;
-    --accent-foreground: 221 83% 40%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 88%;
-    --ring: 221 83% 53%;
-    --radius: 0.625rem;
+    /* Editorial Retail Operations: Warm Ivory, Deep Forest, Muted Sage, Burnt Orange, Charcoal */
+    --background: 40 38% 96%;          /* #F9F6F0 warm ivory */
+    --foreground: 105 6% 12%;          /* #1E211D charcoal */
+    --card: 40 50% 99%;                /* #FDFCFA crisp paper */
+    --card-foreground: 105 6% 12%;
+    --popover: 40 50% 99%;
+    --popover-foreground: 105 6% 12%;
+    --primary: 160 45% 16%;            /* #163A2E deep forest green */
+    --primary-foreground: 40 38% 97%;
+    --secondary: 39 28% 92%;           /* #F1ECE2 warm stone */
+    --secondary-foreground: 105 6% 16%;
+    --muted: 39 24% 93%;               /* #F1EDE5 parchment */
+    --muted-foreground: 96 4% 40%;     /* #646861 warm slate */
+    --accent: 147 19% 92%;             /* #E7EFEA soft sage wash */
+    --accent-foreground: 160 45% 16%;
+    --destructive: 18 65% 48%;         /* #C95B2B burnt orange / terracotta */
+    --destructive-foreground: 40 50% 99%;
+    --border: 37 22% 85%;              /* #E2DACB refined sand hairline */
+    --input: 37 20% 81%;               /* #D9CFBD */
+    --ring: 160 45% 16%;
+    --radius: 0.5rem;
   }
 
   * {
@@ -32,7 +33,12 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "ss01", "cv01";
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Manrope', 'DM Sans', system-ui, sans-serif;
   }
 
   .tabular-nums {
@@ -40,7 +46,20 @@
   }
 }
 
-/* Custom sleek scrollbar */
+/* Subtle editorial paper grain dot utility */
+.editorial-grid-bg {
+  background-image: radial-gradient(rgb(249 246 240 / 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.receipt-divider {
+  background-image: linear-gradient(to right, #D8CEBC 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: bottom;
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+
+/* Warm editorial scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -49,11 +68,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
+  background: #D8CEBC;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.4);
+  background: #BFB39E;
 }
 
 @media print {
@@ -68,6 +87,7 @@
   }
   .print-full {
     width: 100% !important;
+    max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     box-shadow: none !important;

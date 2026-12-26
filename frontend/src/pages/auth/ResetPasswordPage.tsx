@@ -6,7 +6,6 @@ import { authApi } from '@/services/endpoints';
 import { getErrorMessage } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input, Label } from '@/components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export function ResetPasswordPage() {
   const [params] = useSearchParams();
@@ -39,46 +38,38 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-2xl font-semibold">Set new password</CardTitle>
-        <CardDescription>Choose a strong password (min. 8 characters with letters & numbers).</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="password">New password</Label>
-            <Input
-              id="password"
-              type="password"
-              required
-              minLength={8}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="confirm">Confirm new password</Label>
-            <Input
-              id="confirm"
-              type="password"
-              required
-              minLength={8}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-            />
-          </div>
-          <Button type="submit" className="w-full" disabled={loading || !token}>
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            Update password
-          </Button>
-          <p className="text-center text-sm text-muted-foreground">
-            <Link to="/login" className="text-primary hover:underline">
-              Return to sign in
-            </Link>
-          </p>
-        </form>
-      </CardContent>
-    </Card>
+    <div className="space-y-6">
+      <div className="border-b border-ivory-300 pb-5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-terracotta-600">
+          Security Update
+        </p>
+        <h2 className="mt-1.5 font-display text-3xl font-bold tracking-[-0.025em] text-charcoal-900">
+          Set new password
+        </h2>
+        <p className="mt-1.5 text-sm text-charcoal-500">
+          Use at least 8 characters including letters and numbers.
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="password">New password</Label>
+          <Input id="password" type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="confirm">Confirm new password</Label>
+          <Input id="confirm" type="password" required minLength={8} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+        </div>
+        <Button type="submit" size="lg" className="w-full" disabled={loading || !token}>
+          {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+          Update password
+        </Button>
+        <p className="text-center text-sm text-charcoal-500">
+          <Link to="/login" className="text-forest-900 font-medium hover:underline">
+            Return to sign in
+          </Link>
+        </p>
+      </form>
+    </div>
   );
 }

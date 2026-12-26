@@ -1,64 +1,69 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import { CheckCircle2, Layers, LineChart, ShieldCheck } from 'lucide-react';
+import { BrandMark } from './AppLayout';
 
 export function AuthLayout() {
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
-      {/* Left Brand Panel */}
-      <div className="relative hidden flex-col justify-between bg-navy-900 p-10 text-white lg:flex overflow-hidden">
-        <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-blue-600/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
+    <div className="grid min-h-screen bg-background lg:grid-cols-12">
+      {/* Left Editorial Broadsheet Panel */}
+      <div className="relative hidden flex-col justify-between bg-forest-900 p-12 text-ivory-100 lg:col-span-5 lg:flex overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 editorial-grid-bg opacity-60" />
 
         <div className="relative flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 shadow-sm">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 text-white" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" strokeLinejoin="round" />
-              <path d="M12 12L20 7.5M12 12L4 7.5M12 12V21" strokeLinecap="round" strokeLinejoin="round" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-ivory-100">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+              <path d="M5 7.5H19M5 12H15M5 16.5H11" stroke="#163A2E" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="17.5" cy="16.5" r="2.3" fill="#C95B2B" />
             </svg>
           </div>
-          <span className="text-xl font-semibold tracking-tight">StockPilot</span>
-        </div>
-
-        <div className="relative max-w-md space-y-6">
-          <h1 className="text-3xl font-semibold leading-tight tracking-tight">
-            Inventory control built for fast-moving teams.
-          </h1>
-          <p className="text-sm leading-relaxed text-slate-300">
-            Track real-time stock balances, process multi-item sales with atomic inventory updates,
-            monitor supplier lead times, and act on explainable restock intelligence from one workspace.
-          </p>
-
-          <div className="space-y-3 pt-2">
-            {[
-              { icon: Layers, text: 'Transactional stock-in, stock-out, and adjustment audit trail' },
-              { icon: LineChart, text: 'Smart Restock Intelligence powered by sales velocity' },
-              { icon: ShieldCheck, text: 'Strict multi-tenant isolation & role-based access control' },
-              { icon: CheckCircle2, text: 'Real-time Socket.IO low-stock & sales alerts' },
-            ].map((item) => (
-              <div key={item.text} className="flex items-start gap-3 text-sm text-slate-200">
-                <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
-                <span>{item.text}</span>
-              </div>
-            ))}
+          <div>
+            <span className="font-display text-lg font-extrabold tracking-[-0.03em] block leading-none">
+              StockPilot
+            </span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-sage-200">
+              Retail Operations
+            </span>
           </div>
         </div>
 
-        <p className="relative text-xs text-slate-400">
-          © {new Date().getFullYear()} StockPilot Inventory Systems. Production-ready SaaS platform.
+        <div className="relative space-y-6 my-auto py-8">
+          <div className="h-0.5 w-12 bg-terracotta-500" />
+          <h1 className="font-display text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-ivory-50">
+            Calm precision for busy shelves and storerooms.
+          </h1>
+          <p className="text-sm leading-relaxed text-sage-100/90 max-w-sm">
+            A dedicated retail ledger built to keep your catalogue accurate, prevent stockouts
+            before they hit the counter, and reconcile every sale atomically.
+          </p>
+
+          <div className="border-t border-ivory-100/15 pt-6 space-y-3 text-xs text-sage-100/90">
+            <div className="flex items-center justify-between border-b border-ivory-100/10 pb-2.5">
+              <span className="uppercase tracking-[0.1em] text-sage-200">Stock Integrity</span>
+              <span className="font-mono text-ivory-50">Row-Locked Ledger</span>
+            </div>
+            <div className="flex items-center justify-between border-b border-ivory-100/10 pb-2.5">
+              <span className="uppercase tracking-[0.1em] text-sage-200">Replenishment</span>
+              <span className="font-mono text-ivory-50">Velocity Restock Queue</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="uppercase tracking-[0.1em] text-sage-200">Tenancy</span>
+              <span className="font-mono text-ivory-50">Strict RBAC Isolation</span>
+            </div>
+          </div>
+        </div>
+
+        <p className="relative text-[11px] text-sage-200/80">
+          StockPilot · Editorial Retail Inventory Management
         </p>
       </div>
 
-      {/* Right Form Area */}
-      <div className="flex flex-col items-center justify-center bg-background p-6 sm:p-10">
-        <div className="mb-6 flex items-center gap-2.5 lg:hidden">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900">
-            <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 text-blue-400" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" strokeLinejoin="round" />
-              <path d="M12 12L20 7.5M12 12L4 7.5M12 12V21" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-          <span className="text-lg font-semibold text-foreground">StockPilot</span>
+      {/* Right Warm Ivory Form Column */}
+      <div className="flex flex-col items-center justify-center px-6 py-10 sm:px-10 lg:col-span-7">
+        <div className="mb-8 flex items-center gap-2.5 lg:hidden">
+          <BrandMark />
+          <span className="font-display text-lg font-extrabold tracking-[-0.03em] text-forest-900">
+            StockPilot
+          </span>
         </div>
         <div className="w-full max-w-md">
           <Outlet />

@@ -14,16 +14,16 @@ export function DialogContent({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-forest-950/40 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl border border-border bg-white p-6 shadow-xl duration-200 max-h-[90vh] overflow-y-auto',
+          'fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl border border-ivory-300 bg-ivory-50 p-6 shadow-editorial-md duration-200 max-h-[90vh] overflow-y-auto',
           className
         )}
         {...props}
       >
         {children}
-        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-md p-1 text-muted-foreground opacity-80 hover:bg-secondary hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring">
+        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-md p-1.5 text-charcoal-500 transition hover:bg-ivory-200 hover:text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-forest-900/20">
           <X className="h-4 w-4" />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>
@@ -33,7 +33,7 @@ export function DialogContent({
 }
 
 export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex flex-col space-y-1 text-left pr-6', className)} {...props} />;
+  return <div className={cn('flex flex-col space-y-1.5 border-b border-ivory-300 pb-3.5 text-left pr-8', className)} {...props} />;
 }
 
 export function DialogTitle({
@@ -42,7 +42,7 @@ export function DialogTitle({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn('text-lg font-semibold leading-none tracking-tight text-foreground', className)}
+      className={cn('font-display text-lg font-bold leading-none tracking-[-0.015em] text-charcoal-900', className)}
       {...props}
     />
   );
@@ -54,7 +54,7 @@ export function DialogDescription({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description
-      className={cn('text-sm text-muted-foreground', className)}
+      className={cn('text-xs leading-relaxed text-charcoal-500', className)}
       {...props}
     />
   );
@@ -63,7 +63,7 @@ export function DialogDescription({
 export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2', className)}
+      className={cn('flex flex-col-reverse sm:flex-row sm:justify-end gap-2 border-t border-ivory-300 pt-3.5', className)}
       {...props}
     />
   );

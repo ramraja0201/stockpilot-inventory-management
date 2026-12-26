@@ -6,7 +6,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       type={type}
       className={cn(
-        'flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50',
+        'flex h-9 w-full rounded-md border border-ivory-400 bg-ivory-50 px-3 py-1 text-sm text-charcoal-900 transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-charcoal-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-900/20 focus-visible:border-forest-900 disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       ref={ref}
@@ -22,7 +22,7 @@ export const Textarea = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <textarea
     className={cn(
-      'flex min-h-[80px] w-full rounded-md border border-input bg-white px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50',
+      'flex min-h-[80px] w-full rounded-md border border-ivory-400 bg-ivory-50 px-3 py-2 text-sm text-charcoal-900 placeholder:text-charcoal-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-900/20 focus-visible:border-forest-900 disabled:cursor-not-allowed disabled:opacity-50',
       className
     )}
     ref={ref}
@@ -35,7 +35,7 @@ export const Label = React.forwardRef<HTMLLabelElement, React.LabelHTMLAttribute
   ({ className, ...props }, ref) => (
     <label
       ref={ref}
-      className={cn('text-sm font-medium leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70', className)}
+      className={cn('text-xs font-semibold uppercase tracking-[0.06em] text-charcoal-600 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70', className)}
       {...props}
     />
   )
@@ -49,7 +49,7 @@ export const SelectNative = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      'flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50',
+      'flex h-9 w-full rounded-md border border-ivory-400 bg-ivory-50 px-3 py-1 text-sm text-charcoal-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-900/20 focus-visible:border-forest-900 disabled:cursor-not-allowed disabled:opacity-50',
       className
     )}
     {...props}

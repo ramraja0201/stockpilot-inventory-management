@@ -22,14 +22,11 @@ export function AuditLogPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        eyebrow="Administration"
         title="Audit Logs"
-        description="Immutable security and operational trail for your business workspace."
+        description="Immutable security and operational event trail for your workspace."
         actions={
-          <SelectNative
-            value={entityType}
-            onChange={(e) => { setEntityType(e.target.value); setPage(1); }}
-            className="w-40"
-          >
+          <SelectNative value={entityType} onChange={(e) => { setEntityType(e.target.value); setPage(1); }} className="w-44">
             <option value="">All Entities</option>
             <option value="Product">Product</option>
             <option value="Inventory">Inventory</option>
@@ -42,36 +39,32 @@ export function AuditLogPage() {
         }
       />
 
-      <Card>
+      <Card className="overflow-hidden">
         {isLoading ? (
           <LoadingSkeleton rows={6} />
         ) : logs.length === 0 ? (
-          <div className="p-6">
-            <EmptyState icon={ClipboardList} title="No audit events" description="Actions taken in your workspace will be logged here." />
-          </div>
+          <div className="p-6"><EmptyState icon={ClipboardList} title="No audit events" description="Workspace activity logs will appear here." /></div>
         ) : (
           <>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-slate-50 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <tr className="border-b border-ivory-300 bg-ivory-100/80 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-charcoal-500">
                     <th className="px-5 py-3">Timestamp</th>
                     <th className="px-4 py-3">Action</th>
                     <th className="px-4 py-3">Entity</th>
                     <th className="px-4 py-3">Actor</th>
-                    <th className="px-4 py-3">Details</th>
+                    <th className="px-5 py-3">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-y divide-ivory-300">
                   {logs.map((log) => (
-                    <tr key={log.id}>
-                      <td className="px-5 py-3 text-xs text-muted-foreground whitespace-nowrap">{formatDateTime(log.createdAt)}</td>
-                      <td className="px-4 py-3"><Badge variant="neutral">{log.action}</Badge></td>
-                      <td className="px-4 py-3 text-xs">{log.entityType}</td>
+                    <tr key={log.id} className="hover:bg-ivory-100/50">
+                      <td className="px-5 py-3 font-mono text-[11px] text-charcoal-500 whitespace-nowrap">{formatDateTime(log.createdAt)}</td>
+                      <td className="px-4 py-3"><Badge variant="sage">{log.action}</Badge></td>
+                      <td className="px-4 py-3 text-xs font-medium">{log.entityType}</td>
                       <td className="px-4 py-3 text-xs">{log.user?.name}</td>
-                      <td className="px-4 py-3 font-mono text-[11px] text-muted-foreground max-w-md truncate">
-                        {log.details ? JSON.stringify(log.details) : '—'}
-                      </td>
+                      <td className="px-5 py-3 font-mono text-[11px] text-charcoal-500 max-w-md truncate">{log.details ? JSON.stringify(log.details) : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
