@@ -1,0 +1,331 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MemberRole {
+  ADMIN
+  STAFF
+}
+
+enum StockAlertState {
+  OK
+  LOW
+  OUT
+}
+
+enum TransactionType {
+  INITIAL
+  STOCK_IN
+  STOCK_OUT
+  ADJUSTMENT_IN
+  ADJUSTMENT_OUT
+  SALE
+  SALE_REFUND
+}
+
+enum DiscountType {
+  AMOUNT
+  PERCENT
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  UPI
+  BANK_TRANSFER
+  OTHER
+}
+
+enum SaleStatus {
+  COMPLETED
+  CANCELLED
+  REFUNDED
+}
+
+enum NotificationType {
+  LOW_STOCK
+  OUT_OF_STOCK
+  STOCK_IN
+  SALE_COMPLETED
+  INVENTORY_CHANGE
+  SYSTEM
+}
+
+model User {
+  id                  String    @id @default(cuid())
+  name                String
+  email               String    @unique
+  passwordHash        String
+  avatarUrl           String?
+  isActive            Boolean   @default(true)
+  resetTokenHash      String?
+  resetTokenExpiresAt DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  memberships       BusinessMember[]
+  stockTransactions StockTransaction[]
+  salesCreated      Sale[]             @relation("SaleCreator")
+  salesCancelled    Sale[]             @relation("SaleCanceller")
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+
+  @@index([email])
+}
+
+model Business {
+  id                 String   @id @default(cuid())
+  name               String
+  slug               String   @unique
+  currency           String   @default("USD")
+  taxRate            Decimal  @default(0) @db.Decimal(5, 2)
+  address            String?
+  phone              String?
+  email              String?
+  logoUrl            String?
+  defaultSafetyStock Int      @default(5)
+  defaultLeadTimeDays Int     @default(7)
+  invoicePrefix      String   @default("INV")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  members           BusinessMember[]
+  categories        Category[]
+  suppliers         Supplier[]
+  products          Product[]
+  inventories       Inventory[]
+  stockTransactions StockTransaction[]
+  sales             Sale[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+}
+
+model BusinessMember {
+  id         String     @id @default(cuid())
+  userId     String
+  businessId String
+  role       MemberRole @default(STAFF)
+  isActive   Boolean    @default(true)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, businessId])
+  @@index([businessId])
+  @@index([userId])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  businessId  String
+  name        String
+  description String?
+  color       String   @default("#2563EB")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  products Product[]
+
+  @@unique([businessId, name])
+  @@index([businessId])
+}
+
+model Supplier {
+  id            String   @id @default(cuid())
+  businessId    String
+  name          String
+  contactPerson String?
+  email         String?
+  phone         String?
+  address       String?
+  notes         String?
+  leadTimeDays  Int      @default(7)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  business          Business           @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  products          Product[]
+  stockTransactions StockTransaction[]
+
+  @@index([businessId])
+  @@index([businessId, name])
+}
+
+model Product {
+  id                String   @id @default(cuid())
+  businessId        String
+  categoryId        String
+  supplierId        String?
+  name              String
+  sku               String
+  barcode           String?
+  description       String?
+  purchasePrice     Decimal  @db.Decimal(12, 2)
+  sellingPrice      Decimal  @db.Decimal(12, 2)
+  minStockThreshold Int      @default(5)
+  safetyStock       Int      @default(0)
+  unit              String   @default("pcs")
+  imageUrl          String?
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  business          Business           @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  category          Category           @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  supplier          Supplier?          @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  inventory         Inventory?
+  stockTransactions StockTransaction[]
+  saleItems         SaleItem[]
+  notifications     Notification[]
+
+  @@unique([businessId, sku])
+  @@index([businessId])
+  @@index([businessId, categoryId])
+  @@index([businessId, supplierId])
+  @@index([businessId, name])
+}
+
+model Inventory {
+  id             String          @id @default(cuid())
+  businessId     String
+  productId      String          @unique
+  quantity       Int             @default(0)
+  lastAlertState StockAlertState @default(OK)
+  lastUpdatedAt  DateTime        @default(now()) @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+  @@index([businessId, quantity])
+}
+
+model StockTransaction {
+  id              String          @id @default(cuid())
+  businessId      String
+  productId       String
+  supplierId      String?
+  userId          String
+  saleId          String?
+  type            TransactionType
+  quantityChange  Int
+  quantityBefore  Int
+  quantityAfter   Int
+  unitCost        Decimal?        @db.Decimal(12, 2)
+  referenceNumber String?
+  reason          String?
+  notes           String?
+  createdAt       DateTime        @default(now())
+
+  business Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  product  Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  supplier Supplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  sale     Sale?     @relation(fields: [saleId], references: [id], onDelete: SetNull)
+
+  @@index([businessId, createdAt])
+  @@index([businessId, productId])
+  @@index([businessId, type])
+  @@index([supplierId])
+  @@index([saleId])
+}
+
+model Sale {
+  id                 String        @id @default(cuid())
+  businessId         String
+  invoiceNumber      String
+  userId             String
+  customerName       String?
+  customerEmail      String?
+  customerPhone      String?
+  subtotal           Decimal       @db.Decimal(12, 2)
+  discountType       DiscountType  @default(AMOUNT)
+  discountValue      Decimal       @default(0) @db.Decimal(12, 2)
+  discountAmount     Decimal       @default(0) @db.Decimal(12, 2)
+  taxAmount          Decimal       @default(0) @db.Decimal(12, 2)
+  totalAmount        Decimal       @db.Decimal(12, 2)
+  paymentMethod      PaymentMethod @default(CASH)
+  status             SaleStatus    @default(COMPLETED)
+  notes              String?
+  cancelledAt        DateTime?
+  cancelledById      String?
+  cancellationReason String?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  business          Business           @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user              User               @relation("SaleCreator", fields: [userId], references: [id], onDelete: Restrict)
+  cancelledBy       User?              @relation("SaleCanceller", fields: [cancelledById], references: [id], onDelete: SetNull)
+  items             SaleItem[]
+  stockTransactions StockTransaction[]
+
+  @@unique([businessId, invoiceNumber])
+  @@index([businessId, createdAt])
+  @@index([businessId, status])
+}
+
+model SaleItem {
+  id                  String  @id @default(cuid())
+  saleId              String
+  productId           String
+  productNameSnapshot String
+  skuSnapshot         String
+  quantity            Int
+  unitPrice           Decimal @db.Decimal(12, 2)
+  unitCost            Decimal @db.Decimal(12, 2)
+  lineTotal           Decimal @db.Decimal(12, 2)
+
+  sale    Sale    @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([saleId])
+  @@index([productId])
+}
+
+model Notification {
+  id         String           @id @default(cuid())
+  businessId String
+  userId     String?
+  productId  String?
+  type       NotificationType
+  title      String
+  message    String
+  metadata   Json?
+  isRead     Boolean          @default(false)
+  readAt     DateTime?
+  createdAt  DateTime         @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user     User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product  Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([businessId, isRead, createdAt])
+  @@index([businessId, userId])
+  @@index([productId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  businessId String
+  userId     String
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([businessId, createdAt])
+  @@index([businessId, entityType])
+}

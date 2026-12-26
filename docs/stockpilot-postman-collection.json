@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "StockPilot API",
+    "description": "Full-Stack Inventory Management System REST API collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"StrongPass123\",\n  \"businessName\": \"Harbor Retail\",\n  \"currency\": \"USD\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@stockpilot.demo\",\n  \"password\": \"Admin@12345\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Current Session (Me)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard & Restock",
+      "item": [
+        { "name": "Dashboard Overview", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/overview" } },
+        { "name": "Restock Recommendations", "request": { "method": "GET", "url": "{{baseUrl}}/restock/recommendations?windowDays=30" } }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        { "name": "List Products", "request": { "method": "GET", "url": "{{baseUrl}}/products?page=1&limit=15" } },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arabica Coffee Beans 1kg\",\n  \"sku\": \"COF-101\",\n  \"categoryId\": \"CATEGORY_ID\",\n  \"purchasePrice\": 12.5,\n  \"sellingPrice\": 22.0,\n  \"initialStock\": 25,\n  \"minStockThreshold\": 10,\n  \"safetyStock\": 5,\n  \"unit\": \"bag\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        { "name": "Stock Transactions", "request": { "method": "GET", "url": "{{baseUrl}}/inventory/transactions" } },
+        {
+          "name": "Stock In",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/inventory/stock-in",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"PRODUCT_ID\",\n  \"quantity\": 15,\n  \"referenceNumber\": \"PO-1001\",\n  \"notes\": \"Supplier delivery\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Stock Out",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/inventory/stock-out",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"PRODUCT_ID\",\n  \"quantity\": 2,\n  \"reason\": \"Damaged packaging\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "item": [
+        { "name": "List Sales", "request": { "method": "GET", "url": "{{baseUrl}}/sales" } },
+        {
+          "name": "Create Sale",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/sales",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Walk-in Customer\",\n  \"paymentMethod\": \"CARD\",\n  \"discountType\": \"AMOUNT\",\n  \"discountValue\": 0,\n  \"items\": [{ \"productId\": \"PRODUCT_ID\", \"quantity\": 2 }]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        { "name": "Sales Report", "request": { "method": "GET", "url": "{{baseUrl}}/reports/sales?range=monthly" } },
+        { "name": "Inventory Valuation", "request": { "method": "GET", "url": "{{baseUrl}}/reports/inventory" } },
+        { "name": "Export Sales CSV", "request": { "method": "GET", "url": "{{baseUrl}}/reports/export?type=sales&range=monthly" } }
+      ]
+    }
+  ]
+}
